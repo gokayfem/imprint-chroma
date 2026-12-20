@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "endpoint_id": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "A human face at the edge of space. An intimate extreme close-up portrait through the curved glass visor of a practical ivory pressure helmet. A thirty-eight-year-old Black woman astronaut with deep umber skin, distinctly detailed irises, tiny sweat beads, skin pores, and a small constellation of freckles. Her two eyes hold the frame, brows to mouth, framed by scratched ceramic metal and the dark padded collar. Sharp eye on the right third, empty darkness at left with a few soft cockpit practicals. There is no text or graphic inside the glass. At first she is lit by dim reflected blue daylight. Slowly the narrow warm light of an orbital sunrise rises from her cheek across both eyes, a soft amber arc travelling over the visor. She lifts her gaze just a few degrees, breath catches. An almost imperceptible six-second push in on an 85mm large format macro, rack stays locked to her nearest iris. A quiet awe on her face, lips still, visor reflections transparent and natural. A dark tender science fiction drama. Sound of a single intimate breath inside her helmet and a very low hull resonance. One uninterrupted six-second shot, already composed on the first frame. Photographed on a real set, big-budget theatrical feature, widescreen edge-to-edge composition. Hold the last moment. A clean, gently desaturated camera-original image for later color grading: natural white balance, low contrast, open detailed shadows, soft unclipped highlights and a full range of midtones. Dimensional motivated light. No baked stylized color grade, black bars, subtitles, typography, watermarks, branding, edits, montage or speed ramp. Only diegetic sound. No music, speech or narration.",
+      "resolution": "1080P",
+      "aspect_ratio": "21:9",
+      "duration": 6,
+      "prompt_expansion_mode": "disabled"
+    },
+    "source": "https://v3b.fal.media/files/b/0ab72702/KGP12PzoRrPM5-AWVn_DV_minimax-h3.mp4"
+  },
+  {
+    "id": 2,
+    "endpoint_id": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "An epic frontier drama. A lone horseman in a battered pale felt hat and heavy dark long coat rides one magnificent black horse LEFT TO RIGHT at a powerful suspended slow-motion gallop across a desert playa. The shot is broadside, full-body, horse and adult rider occupy half the height, all four legs and the ground visible, silhouette clear against a softly luminous canyon wall. Very low camera tracking smoothly in perfect parallel at the same pace. 65mm anamorphic glass compresses massive rose sandstone buttes and the veiled low sun behind them. Wind catches the horse's mane, the rider leans forward, weight in the stirrups. One heavy hoof strike lifts a dense plume of fine glowing dust, rippling in long layers through backlight. Dust travels behind them and fills the left negative space as the horse powers forward. Hyperreal live-action stunt photography, anatomically convincing stride filmed at 80 fps played at 24 fps. Quiet deep muffled hoof impacts and rolling wind. One uninterrupted six-second shot, already composed on the first frame. Photographed on a real set, big-budget theatrical feature, widescreen edge-to-edge composition. Hold the last moment. A clean, gently desaturated camera-original image for later color grading: natural white balance, low contrast, open detailed shadows, soft unclipped highlights and a full range of midtones. Dimensional motivated light. No baked stylized color grade, black bars, subtitles, typography, watermarks, branding, edits, montage or speed ramp. Only diegetic sound. No music, speech or narration.",
+      "resolution": "1080P",
+      "aspect_ratio": "21:9",
+      "duration": 6,
+      "prompt_expansion_mode": "disabled"
+    },
+    "source": "https://v3b.fal.media/files/b/0ab72702/s0GAIQOeJdfAO1dqaZbGx_minimax-h3.mp4"
+  },
+  {
+    "id": 3,
+    "endpoint_id": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "A wordless 1970s crime film at night in a rain-soaked city. A weathered Japanese man in his fifties with short salt-and-pepper hair and a charcoal wool suit sits perfectly still behind a passenger train window, soft light chiseling his profile. The camera is just outside the wet pane looking in, intimate 50mm medium close-up, eyes sharp through the glass. His profile on the left third facing right into dark negative space. A few streaks of rain creep slowly down the glass. Muted green fluorescent carriage interior and soft out-of-focus gold lamps in the distance. The train glides out of a station. A long luminous red reflection slides across the window from right to left, sweeps over his lined face, and slips away as he shifts his eyes sideways with quiet dread. Locked to the exterior carriage with a very slow, smooth dolly closer. Deep shadow detail on his cheek, wet tactile glass, rich highlight separation. No signage. Just the distant layered hiss of rain and rhythmic low rail clatter. One uninterrupted six-second shot, already composed on the first frame. Photographed on a real set, big-budget theatrical feature, widescreen edge-to-edge composition. Hold the last moment. A clean, gently desaturated camera-original image for later color grading: natural white balance, low contrast, open detailed shadows, soft unclipped highlights and a full range of midtones. Dimensional motivated light. No baked stylized color grade, black bars, subtitles, typography, watermarks, branding, edits, montage or speed ramp. Only diegetic sound. No music, speech or narration.",
+      "resolution": "1080P",
+      "aspect_ratio": "21:9",
+      "duration": 6,
+      "prompt_expansion_mode": "disabled"
+    },
+    "source": "https://v3b.fal.media/files/b/0ab72702/bBobGmsGzVNF2u0xjgZRk_minimax-h3.mp4"
+  },
+  {
+    "id": 4,
+    "endpoint_id": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "A storm on the North Atlantic. A solitary adult lighthouse keeper in a weathered mustard yellow oilskin with the hood pulled up, back to camera, feet firmly planted on wet jagged black basalt at the extreme left foreground, human figure occupies one third of frame height. Far to the right a slender white lighthouse on a distant stone promontory, slate sea between them. A towering green-grey wave builds in the middle distance, then detonates soundlessly in an enormous white fan of spray against the far dark cliff to the right, slowly rising above the lighthouse into brooding storm clouds. The man holds his ground, the hem of his coat whipping in the gale. Fully convincing fine sea foam and heavy wet rock. 32mm large-format lens, one unbroken slow advancing dolly from just behind him, the rough foreground sliding in parallax, horizon steady. Waves and airborne spray in graceful high-speed photography played in slow motion. Silvery shaft of overcast daylight breaks through clouds behind the spray. Sound of the distant impact blooming into a rolling roar of surf and wind. One uninterrupted six-second shot, already composed on the first frame. Photographed on a real set, big-budget theatrical feature, widescreen edge-to-edge composition. Hold the last moment. A clean, gently desaturated camera-original image for later color grading: natural white balance, low contrast, open detailed shadows, soft unclipped highlights and a full range of midtones. Dimensional motivated light. No baked stylized color grade, black bars, subtitles, typography, watermarks, branding, edits, montage or speed ramp. Only diegetic sound. No music, speech or narration.",
+      "resolution": "1080P",
+      "aspect_ratio": "21:9",
+      "duration": 6,
+      "prompt_expansion_mode": "disabled"
+    },
+    "source": "https://v3b.fal.media/files/b/0ab72702/Dlo4hF5vlOzLneub7ZfWs_minimax-h3.mp4"
+  },
+  {
+    "id": 5,
+    "endpoint_id": "minimax/h3-max/text-to-video",
+    "input": {
+      "prompt": "The final scene of an opulent period drama. An adult ballerina with dark hair swept up wears a voluminous floor-length deep crimson silk gown with a fitted long sleeve bodice and an immense circular flowing train. Alone on an empty worn wooden stage inside a dark, cavernous, beautifully decaying European opera house. Symmetrical medium-wide full figure, slight low angle. One diagonal shaft of soft honey daylight crosses smoky air from high on the left and catches thousands of tiny motes, faint tiers of gilded balconies recede behind. She starts in three-quarter profile, then makes ONE slow controlled sweeping half turn, her head following, one arm extending. The heavy red skirt billows outward into a huge curved wave of fabric catching the backlight in translucent folds. It hangs at its widest just as her face turns toward the light. Slow deliberate 40mm camera dolly closer from full body to medium wide. Grand scale with private emotion. Shot at 72 fps played at 24 fps, graceful believable weighted cloth. Sound of silk moving and a resonant heel on the wood in an otherwise still hall. One uninterrupted six-second shot, already composed on the first frame. Photographed on a real set, big-budget theatrical feature, widescreen edge-to-edge composition. Hold the last moment. A clean, gently desaturated camera-original image for later color grading: natural white balance, low contrast, open detailed shadows, soft unclipped highlights and a full range of midtones. Dimensional motivated light. No baked stylized color grade, black bars, subtitles, typography, watermarks, branding, edits, montage or speed ramp. Only diegetic sound. No music, speech or narration.",
+      "resolution": "1080P",
+      "aspect_ratio": "21:9",
+      "duration": 6,
+      "prompt_expansion_mode": "disabled"
+    },
+    "source": "https://v3b.fal.media/files/b/0ab72702/wOqMU1HtpaKGwrS17BGsn_minimax-h3.mp4"
+  }
+]

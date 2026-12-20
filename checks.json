@@ -1,0 +1,130 @@
+{
+  "timelines": {
+    "Chroma-Comparison.mp4": {
+      "size": [
+        1920,
+        1644
+      ],
+      "frames": 720,
+      "seconds": 30.0
+    },
+    "Chroma-Film.mp4": {
+      "size": [
+        3840,
+        1644
+      ],
+      "frames": 720,
+      "seconds": 30.0
+    },
+    "Compare-1-Orbit.mp4": {
+      "size": [
+        1920,
+        1644
+      ],
+      "frames": 144,
+      "seconds": 6.0
+    },
+    "Compare-2-The-Crossing.mp4": {
+      "size": [
+        1920,
+        1644
+      ],
+      "frames": 144,
+      "seconds": 6.0
+    },
+    "Compare-3-Night-Train.mp4": {
+      "size": [
+        1920,
+        1644
+      ],
+      "frames": 144,
+      "seconds": 6.0
+    },
+    "Compare-4-Breakwater.mp4": {
+      "size": [
+        1920,
+        1644
+      ],
+      "frames": 144,
+      "seconds": 6.0
+    },
+    "Compare-5-The-Curtain.mp4": {
+      "size": [
+        1920,
+        1644
+      ],
+      "frames": 144,
+      "seconds": 6.0
+    },
+    "Film-1-Orbit.mp4": {
+      "size": [
+        3840,
+        1644
+      ],
+      "frames": 144,
+      "seconds": 6.0
+    },
+    "Film-2-The-Crossing.mp4": {
+      "size": [
+        3840,
+        1644
+      ],
+      "frames": 144,
+      "seconds": 6.0
+    },
+    "Film-3-Night-Train.mp4": {
+      "size": [
+        3840,
+        1644
+      ],
+      "frames": 144,
+      "seconds": 6.0
+    },
+    "Film-4-Breakwater.mp4": {
+      "size": [
+        3840,
+        1644
+      ],
+      "frames": 144,
+      "seconds": 6.0
+    },
+    "Film-5-The-Curtain.mp4": {
+      "size": [
+        3840,
+        1644
+      ],
+      "frames": 144,
+      "seconds": 6.0
+    },
+    "Chroma-4K-ProRes-HQ.mov": {
+      "size": [
+        4096,
+        1754
+      ],
+      "frames": 720,
+      "seconds": 30.0
+    }
+  },
+  "sampled_luma_agreement": {
+    "1": {
+      "original_top_min_luma_correlation": 0.99962,
+      "film_bottom_min_luma_correlation": 0.99984
+    },
+    "2": {
+      "original_top_min_luma_correlation": 0.99992,
+      "film_bottom_min_luma_correlation": 0.99994
+    },
+    "3": {
+      "original_top_min_luma_correlation": 0.99982,
+      "film_bottom_min_luma_correlation": 0.99991
+    },
+    "4": {
+      "original_top_min_luma_correlation": 0.99994,
+      "film_bottom_min_luma_correlation": 0.99997
+    },
+    "5": {
+      "original_top_min_luma_correlation": 0.99972,
+      "film_bottom_min_luma_correlation": 0.99992
+    }
+  }
+}

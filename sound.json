@@ -1,0 +1,69 @@
+{
+  "ambience": [
+    {
+      "id": 1,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Ultra close microphone inside an astronaut's sealed space helmet. A single calm female inhale through an oxygen regulator, a moment suspended in silence, then a soft steady exhale and the faint pneumatic valve closes. Muted pressure in the ears. No words. Dry realistic location Foley only.",
+        "duration_seconds": 6,
+        "prompt_influence": 0.45,
+        "output_format": "mp3_44100_192"
+      },
+      "source": "https://v3b.fal.media/files/b/0ab72726/kBWYo8D4rl9Q85lFBYRJN_sound_effect.mp3"
+    },
+    {
+      "id": 2,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Large horse galloping on soft sandy ground in slow motion from the side. Distinct massive low muffled hoof thumps kicking loose dirt, saddle leather creaking with weight, soft snort of the horse at end, dusty sand falling. A cinematic close recording outdoors, only one horse, no music.",
+        "duration_seconds": 6,
+        "prompt_influence": 0.45,
+        "output_format": "mp3_44100_192"
+      },
+      "source": "https://v3b.fal.media/files/b/0ab72726/qeIR4Qz3TT0dqctm7yIDU_sound_effect.mp3"
+    },
+    {
+      "id": 3,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Quiet exterior sound of a moving train at night. Distant textured rhythmic metal wheels underneath intimate raindrops on glass. At two seconds another train rushes right past with a brief very powerful close Doppler air displacement, then dies away to track noise. No station voices, no music.",
+        "duration_seconds": 6,
+        "prompt_influence": 0.45,
+        "output_format": "mp3_44100_192"
+      },
+      "source": "https://v3b.fal.media/files/b/0ab72726/Lca3IVwLN9wpwQxNSYbHN_sound_effect.mp3"
+    },
+    {
+      "id": 4,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "The North Atlantic gale. An enormous single rolling sea wave breaks hard on a basalt cliff two seconds in, massive deep visceral crash expanding into a wide stereo wall of rain-like cascading spray. Cold wind whistles, receding thunderous wash. Photoreal field recording only, no music.",
+        "duration_seconds": 6,
+        "prompt_influence": 0.45,
+        "output_format": "mp3_44100_192"
+      },
+      "source": "https://v3b.fal.media/files/b/0ab72726/WtsSxOk8U5jGxAqPMU6xJ_sound_effect.mp3"
+    },
+    {
+      "id": 5,
+      "endpoint_id": "elevenlabs/sound-effects/v3",
+      "input": {
+        "text": "Extreme close foley. A dancer swings a vast heavy silk dress across a worn theater stage in a single graceful turn. Broad crisp rustle of tens of yards of fabric, soft leather dance shoe brushing wooden stage, massive empty hall room tail. No footsteps on hard heels. No voices or music.",
+        "duration_seconds": 6,
+        "prompt_influence": 0.45,
+        "output_format": "mp3_44100_192"
+      },
+      "source": "https://v3b.fal.media/files/b/0ab72726/PWp1mLDw3RefRRh-d_7qb_sound_effect.mp3"
+    }
+  ],
+  "score": {
+    "endpoint_id": "elevenlabs/music/v2.5",
+    "input": {
+      "prompt": "An original 30 second instrumental film cue, intimate sorrow becoming overwhelming wonder. Emotional large format cinema, recorded in a deep real orchestral hall. The piece must be very slow and spare, with a memorable three-note falling phrase. At 0 seconds a single instantly arresting resonant low felt piano chord with a quiet glass harmonic over rumbling contrabasses, hanging in an immense space. At 6 seconds very slow pulsing bowed cellos enter with one muted low drum impact. At 12 seconds the piano motif returns high and distant over dark trembling violas. At 18 seconds wide luminous strings build in one long achingly beautiful crescendo as low French horns and a huge distant resonant bass drum open up below, a suspended high string melody. An emotional harmonic turn at 24 seconds like an unexpected sunrise. Resolve onto a rich sustained chord at 26 seconds and let it ring into silence by 30 seconds. 40 bpm, very few notes, broad dynamic range, entirely instrumental orchestral score. No trailer ostinato, no busy drums, no EDM, no choir, no vocals, no voices, no narration.",
+      "force_instrumental": true,
+      "music_length_ms": 30000,
+      "output_format": "mp3_48000_320"
+    },
+    "source": "https://v3b.fal.media/files/b/0ab72706/OYOzdW5SU1LUNaxvlQ6gP_music_generated.mp3"
+  }
+}

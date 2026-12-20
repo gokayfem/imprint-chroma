@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Imprint Chroma · Five color studies</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#f1ede6; --dim:#b5b4b0; --line:#30302f; --paper:#101010; --gold:#ebc091; font:16px/1.45 system-ui,sans-serif; color:var(--ink); background:var(--paper) }
+body { margin:0 auto; width:min(1480px,93vw,calc(111vh + 295px)) }
+button,a { color:inherit; border:0; background:none; text-decoration:none; font:inherit; cursor:pointer }
+button { padding:0 }
+button:focus-visible,a:focus-visible,#stage:focus-visible { outline:2px solid var(--gold); outline-offset:4px }
+header,footer,.modes,.top,nav,.brand,.footlinks { display:flex; align-items:center }
+header,footer,.top { justify-content:space-between }
+header { min-height:74px; border-bottom:1px solid var(--line); margin-bottom:24px }
+.brand { font-size:20px; font-weight:550; letter-spacing:-.065em; gap:10px }
+.emblem { height:20px; width:27px; transform:skew(-16deg); background:linear-gradient(90deg,#8cacca 0 24%,transparent 24% 36%,#e5e0d2 36% 60%,transparent 60% 72%,#de7a4d 72%) }
+nav,.footlinks { gap:23px; font-weight:480; font-size:13px }
+nav a:hover,.footlinks a:hover,.current:hover { color:var(--gold) }
+main { display:grid; grid-template-columns:minmax(0,1fr) clamp(290px,25vw,370px); gap:clamp(30px,4vw,66px); align-items:start }
+.top { margin-bottom:14px }
+.mono,small { font:11px/1.4 ui-monospace,"SFMono-Regular",Consolas,monospace; letter-spacing:.11em; text-transform:uppercase; color:var(--dim) }
+.modes { gap:3px; padding:3px; border:1px solid var(--line); border-radius:6px }
+.modes button { font-size:12px; font-weight:520; padding:4px 12px; color:var(--dim); border-radius:4px }
+.modes button[aria-pressed=true] { background:#ede9df; color:#101010 }
+.modes button:hover:not([aria-pressed=true]) { background:#2f2f2d }
+#stage { position:relative; overflow:hidden; background:black; display:grid; gap:3px; isolation:isolate }
+.shot { margin:0; position:relative; aspect-ratio:1920/818; width:100% }
+.shot img { width:100%; height:100%; display:block; user-select:none; pointer-events:none }
+.shot figcaption { position:absolute; left:14px; top:13px; border-radius:3px; color:#fff; font-size:10px; padding:4px 7px; background:#080808a8 }
+.graded figcaption { top:auto; bottom:13px }
+#stage[data-mode=grade] .source,#stage[data-mode=grade] figcaption { display:none }
+#stage[data-mode=wipe] { touch-action:none; cursor:ns-resize; user-select:none }
+#stage[data-mode=wipe] .source { position:absolute; z-index:1; clip-path:inset(0 0 calc(100% - var(--split)) 0) }
+#handle { display:none }
+#stage[data-mode=wipe] #handle { position:absolute; display:grid; place-content:center; top:var(--split); left:0; width:100%; height:1px; background:white; box-shadow:0 0 5px #000; z-index:2 }
+#handle span { display:grid; place-items:center; width:32px; height:32px; border-radius:100%; color:#111; background:#fff; box-shadow:0 2px 8px #0006 }
+#hint { font-size:12px; color:var(--dim); margin:10px 0 0; line-height:1.6 }
+aside { padding-top:8px }
+#counter { color:var(--gold) }
+h1 { font:400 clamp(42px,4.1vw,66px)/1.08 Georgia,serif; letter-spacing:-.05em; margin:13px 0 }
+#note { color:#ccc8c1; font-size:15px; line-height:1.55; min-height:4.65em; margin:0 0 22px; max-width:42ch }
+#list { border-top:1px solid var(--line) }
+#list button { display:flex; align-items:center; gap:14px; width:100%; padding:12px 0; border-bottom:1px solid var(--line); color:var(--dim); font-size:14px; text-align:left; line-height:1.4 }
+#list img { width:33%; max-width:112px; height:auto; opacity:.76 }
+#list button:hover,#list button[aria-pressed=true] { color:white }
+#list button:hover img,#list button[aria-pressed=true] img { opacity:1 }
+#list button[aria-pressed=true] img { outline:1px solid var(--gold); outline-offset:3px }
+#list button[aria-pressed=true] small { color:var(--gold) }
+#list small { display:block; margin-bottom:4px; font-size:10px }
+#list button[aria-pressed=true]::after { content:""; width:6px; height:6px; flex:none; background:var(--gold); border-radius:50%; margin-left:auto }
+.current { display:inline-block; margin-top:20px; font-size:14px }
+footer { margin:24px 0; border-top:1px solid var(--line); padding-top:16px; gap:10px }
+@media(max-width:890px){
+ body { width:92vw; max-width:680px }
+ header { min-height:64px; margin-bottom:16px }
+ main { display:flex; flex-direction:column; gap:14px }
+ section,aside { width:100% }
+ aside { display:flex; flex-direction:column; gap:10px; padding:0 }
+ #list { order:-1; display:grid; grid-template-columns:repeat(5,1fr); gap:8px; border:0; margin-bottom:8px }
+ #list button { display:block; padding:0; font-size:11px; border:0; text-align:center }
+ #list img { width:100%; max-width:none; display:block; margin-bottom:8px }
+ #list small,#list button[aria-pressed=true]::after { display:none }
+ #list span { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+ h1,#note,.current { margin:0; min-height:0 }
+ #note { max-width:100% }
+ .brand { font-size:17px; gap:8px }
+ .emblem { width:19px; height:15px }
+ nav { font-size:12px; gap:15px }
+ .modes button { padding:4px 9px }
+ .mono { font-size:10px }
+ .shot figcaption { font-size:8px; left:6px; top:6px }
+ .graded figcaption { top:auto; bottom:6px }
+ footer { align-items:start; flex-direction:column }
+}
+@media(max-width:530px){ .wide { display:none } #list button { font-size:10px } #list {gap:6px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="emblem" aria-hidden="true"></span><span>Imprint Chroma</span></div>
+  <nav aria-label="Reels"><a id="full">4K film ↗</a><a id="pair">Comparison ↗</a></nav>
+</header>
+<main>
+  <section aria-label="Frame viewer">
+    <div class="top">
+      <span class="mono" id="frame"></span>
+      <div class="modes" role="group" aria-label="View">
+        <button data-view="stack">Stack</button>
+        <button data-view="wipe">Wipe</button>
+        <button data-view="grade">Graded</button>
+      </div>
+    </div>
+    <div id="stage" data-mode="stack" style="--split:50%">
+      <figure class="shot source"><img id="source" alt=""><figcaption class="mono">Source</figcaption></figure>
+      <figure class="shot graded"><img id="grade" alt=""><figcaption class="mono">Grade</figcaption></figure>
+      <div id="handle" aria-hidden="true"><span>↕</span></div>
+    </div>
+    <p id="hint"></p>
+  </section>
+  <aside>
+    <div aria-live="polite">
+      <div class="mono" id="counter"></div>
+      <h1 id="name"></h1>
+      <p id="note"></p>
+    </div>
+    <div id="list" role="group" aria-label="Select a shot"></div>
+    <a class="current" id="single"></a>
+  </aside>
+</main>
+<footer>
+  <span class="mono">5 color studies <span class="wide">· 24 fps · Rec. 709</span></span>
+  <div class="footlinks"><a id="splitFilm">Watch this comparison ↗</a><a href="https://github.com/gokayfem/imprint-chroma">GitHub ↗</a></div>
+</footer>
+<script>
+const get = id => document.getElementById(id)
+const shots = [
+  ["Orbit",88,"The visor stays blue as sunlight reaches her eyes. Two moving windows lift the irises, then the face lift eases as the light grows.","An astronaut framed by helmet glass"],
+  ["The Crossing",62,"A pale sun picks out the rider. Separate keys warm the dust and sandstone while the horse holds its deep, neutral blacks.","A rider crossing a sunlit canyon"],
+  ["Night Train",136,"A feathered matte follows the passenger’s profile. A red key keeps the passing reflection separate from his skin and the cool carriage light.","A passenger looking through a train window"],
+  ["Breakwater",84,"The coat carries the only strong yellow. The sky darkens toward the lighthouse while a separate adjustment brings out the spray.","A figure in yellow watching a wave strike a lighthouse"],
+  ["The Curtain",103,"The red dress holds its folds under the spotlight. Separate keys shape the skin, the amber lamps and the beam across the stage.","A dancer spreading a red dress beneath a spotlight"]
+]
+const files = {
+  "Chroma-Comparison.mp4": "https://v3b.fal.media/files/b/0ab72743/qTP4feheeeygilGkF4ykp_Chroma-Comparison.mp4",
+  "Chroma-Film.mp4": "https://v3b.fal.media/files/b/0ab72743/FhZzdn7kCfYjQB4ISY7NF_Chroma-Film.mp4",
+  "Compare-1-Orbit.mp4": "https://v3b.fal.media/files/b/0ab7273f/3WCX4xSqghJHS3pblFjOC_Compare-1-Orbit.mp4",
+  "Compare-2-The-Crossing.mp4": "https://v3b.fal.media/files/b/0ab7273f/nAfgtZB9zMFFE6djcURDH_Compare-2-The-Crossing.mp4",
+  "Compare-3-Night-Train.mp4": "https://v3b.fal.media/files/b/0ab72741/be0zB1Wx4Y8Ufu8HrAhH5_Compare-3-Night-Train.mp4",
+  "Compare-4-Breakwater.mp4": "https://v3b.fal.media/files/b/0ab72741/qXBI16hciSpkStog_kHMk_Compare-4-Breakwater.mp4",
+  "Compare-5-The-Curtain.mp4": "https://v3b.fal.media/files/b/0ab72743/yWuBgbIkTVbStiGE7FzzB_Compare-5-The-Curtain.mp4",
+  "Film-1-Orbit.mp4": "https://v3b.fal.media/files/b/0ab72746/qL4pdEXVcOK6h6MrRcYk6_Film-1-Orbit.mp4",
+  "Film-2-The-Crossing.mp4": "https://v3b.fal.media/files/b/0ab72746/Vie0B8SDVtcu0yEbEeCyK_Film-2-The-Crossing.mp4",
+  "Film-3-Night-Train.mp4": "https://v3b.fal.media/files/b/0ab72746/yHPDwr9rsM_JgoIVPbwDT_Film-3-Night-Train.mp4",
+  "Film-4-Breakwater.mp4": "https://v3b.fal.media/files/b/0ab7274a/aVy_xqL8ImKP17aokbcrT_Film-4-Breakwater.mp4",
+  "Film-5-The-Curtain.mp4": "https://v3b.fal.media/files/b/0ab7274a/ltv6MJTQL1o_SZmkpMgJs_Film-5-The-Curtain.mp4"
+}
+const frames = [
+  [
+    "docs/source-1.jpg",
+    "docs/grade-1.jpg"
+  ],
+  [
+    "docs/source-2.jpg",
+    "docs/grade-2.jpg"
+  ],
+  [
+    "docs/source-3.jpg",
+    "docs/grade-3.jpg"
+  ],
+  [
+    "docs/source-4.jpg",
+    "docs/grade-4.jpg"
+  ],
+  [
+    "docs/source-5.jpg",
+    "docs/grade-5.jpg"
+  ]
+]
+const stage = get('stage')
+let active = 0, split = 50
+get('full').href = files['Chroma-Film.mp4']
+get('pair').href = files['Chroma-Comparison.mp4']
+shots.forEach(([title],i) => {
+  const button = document.createElement('button')
+  button.innerHTML = '<img alt="" src="'+frames[i][1]+'"><span><small>0'+(i+1)+'</small>'+title+'</span>'
+  button.onclick = () => choose(i)
+  get('list').append(button)
+})
+function choose(index){
+  active = (index + shots.length) % shots.length
+  const [title,k,note,alt] = shots[active], n=active+1
+  get('name').textContent=title
+  get('note').textContent=note
+  get('counter').textContent='Study 0'+n+' / 05'
+  get('frame').textContent='Frame '+String(k).padStart(3,'0')
+  const path=n+'-'+title.replaceAll(' ','-')+'.mp4'
+  get('single').href=files['Film-'+path]
+  get('single').textContent='Watch '+title+' in 4K ↗'
+  get('splitFilm').href=files['Compare-'+path]
+  get('source').src=frames[active][0]
+  get('grade').src=frames[active][1]
+  get('source').alt=alt+', source'
+  get('grade').alt=alt+', graded'
+  Array.from(get('list').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===active))
+}
+function setSplit(value) {
+  split=Math.round(Math.min(100,Math.max(0,value)))
+  stage.style.setProperty('--split',split+'%')
+  stage.setAttribute('aria-valuenow',split)
+  stage.setAttribute('aria-valuetext',split+' percent source')
+}
+function mode(view) {
+  stage.dataset.mode=view
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',view===b.dataset.view))
+  const tips = {stack:'Source above, grade below. Use ← and → to change shots.',wipe:'Drag up or down to compare. Use ↑ and ↓ to move the line.',grade:'Finished frame. Use ← and → to change shots.'}
+  get('hint').textContent=tips[view]
+  if (view==='wipe') {
+    stage.tabIndex=0
+    stage.setAttribute('role','slider')
+    stage.setAttribute('aria-label','Source coverage')
+    stage.setAttribute('aria-orientation','vertical')
+    setSplit(split)
+  } else {
+    for (const prop of ['role','tabindex','aria-label','aria-orientation','aria-valuenow','aria-valuetext']) stage.removeAttribute(prop)
+  }
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>mode(b.dataset.view))
+function drag(e) {
+  const r=stage.getBoundingClientRect()
+  setSplit(100*(e.clientY-r.top)/r.height)
+}
+stage.onpointerdown=e=>{
+  if(stage.dataset.mode!=='wipe') return
+  stage.setPointerCapture(e.pointerId)
+  drag(e)
+}
+stage.onpointermove=e=>{ if(stage.hasPointerCapture(e.pointerId)) drag(e) }
+document.addEventListener('keydown',e=>{
+  if(e.altKey || e.metaKey || e.ctrlKey) return
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft') {
+    choose(active+(e.key==='ArrowRight'?1:-1))
+    if(get('list').contains(document.activeElement)) get('list').children[active].focus()
+    e.preventDefault()
+  } else if(stage.dataset.mode==='wipe' && ['ArrowUp','ArrowDown','Home','End'].includes(e.key)) {
+    e.preventDefault()
+    setSplit(({ArrowUp:split-3,ArrowDown:split+3,Home:0,End:100})[e.key])
+  }
+})
+choose(0)
+mode('stack')
+</script>
+</body>
+</html>
