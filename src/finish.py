@@ -138,7 +138,8 @@ def prores(path):
             "-",
             "-vf",
             "scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int,format="
-            + pf,
+            + pf
+            + ",setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709",
             "-color_primaries",
             "bt709",
             "-color_trc",

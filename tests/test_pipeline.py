@@ -2,9 +2,12 @@
 
 import hashlib
 import json
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import cv2 as cv
 import numpy as np
@@ -13,6 +16,7 @@ from scipy.interpolate import PchipInterpolator
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+import encode
 from check import measure
 from flow import displacement, estimator, guide
 from look import LOOKS, SIZE, START, TONES, X
@@ -87,3 +91,34 @@ class Demo(unittest.TestCase):
             self.assertEqual(
                 t["frames"], 720 if item["file_name"].startswith("Chroma") else 144
             )
+
+    def test_exports_carry_bt709_tags(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            # A flat stand-in for the graded shot keeps this independent of the renderer.
+            subprocess.run(
+                [
+                    *("ffmpeg", "-loglevel", "error"),
+                    *("-f", "lavfi", "-i", "color=gray:s=512x220:r=24:d=6"),
+                    *("-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo:d=6"),
+                    *("-map", "0:v", "-c:v", "prores_ks", "-pix_fmt", "yuv422p10le"),
+                    *(str(work / "1.mov"), "-map", "1:a", str(work / "1.wav")),
+                ],
+                check=True,
+            )
+            with mock.patch.multiple(encode, M=work, A=work, OUT=work):
+                encode.stack(1)
+                encode.single(1)
+            for prefix in ("Compare", "Film"):
+                with self.subTest(prefix=prefix):
+                    entries = "stream=color_space,color_transfer,color_primaries"
+                    probe = subprocess.check_output(
+                        [
+                            *("ffprobe", "-v", "error", "-select_streams", "v:0"),
+                            *("-show_entries", entries, "-of", "json"),
+                            str(work / f"{prefix}-1-{LOOKS[0]}.mp4"),
+                        ]
+                    )
+                    tags = json.loads(probe)["streams"][0]
+                    for key in ("color_space", "color_transfer", "color_primaries"):
+                        self.assertEqual(tags.get(key), "bt709", key)
