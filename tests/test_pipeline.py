@@ -2,9 +2,12 @@
 
 import hashlib
 import json
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import cv2 as cv
 import numpy as np
@@ -13,6 +16,7 @@ from scipy.interpolate import PchipInterpolator
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+import encode
 from check import measure
 from flow import displacement, estimator, guide
 from look import LOOKS, SIZE, START, TONES, X
@@ -72,6 +76,27 @@ class Demo(unittest.TestCase):
         self.assertEqual(measure(a, a), 1.0)
         with self.assertRaises(AssertionError):
             measure(a, a[::-1])
+
+    def test_comparison_keeps_exact_frame_times(self):
+        from check import verify_timing
+
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            # A flat stand-in for the graded shot keeps this independent of the renderer.
+            subprocess.run(
+                [
+                    *("ffmpeg", "-loglevel", "error"),
+                    *("-f", "lavfi", "-i", "color=gray:s=512x220:r=24:d=6"),
+                    *("-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo:d=6"),
+                    *("-map", "0:v", "-c:v", "prores_ks", "-pix_fmt", "yuv422p10le"),
+                    *(str(work / "1.mov"), "-map", "1:a", str(work / "1.wav")),
+                ],
+                check=True,
+            )
+            with mock.patch.multiple(encode, M=work, A=work, OUT=work):
+                encode.stack(1)
+            timing = verify_timing(work / f"Compare-1-{LOOKS[0]}.mp4")
+        self.assertEqual(timing, dict(size=[1920, 1644], frames=144, seconds=6))
 
     def test_edit_and_audio(self):
         self.assertEqual(R * secs, len(LOOKS) * 144 * (R // 24))

@@ -99,7 +99,7 @@ def film():
 
 def stack(i):
     n = START[i - 1]
-    proc = f"[0:v]trim=start_frame={n}:end_frame={n + 144},setpts=PTS-STARTPTS,scale=1920:822:in_color_matrix=bt601:out_color_matrix=bt709:flags={FLAGS},format=yuv420p,setsar=1[top];[1:v]scale=1920:822:flags={FLAGS},format=yuv420p,setsar=1[bot];[top][bot]vstack,drawbox=x=0:y=821:w=iw:h=2:color=black:t=fill[pair]"
+    proc = f"[0:v]trim=start_frame={n}:end_frame={n + 144},setpts=PTS-STARTPTS,fps=24,scale=1920:822:in_color_matrix=bt601:out_color_matrix=bt709:flags={FLAGS},format=yuv420p,setsar=1[top];[1:v]scale=1920:822:flags={FLAGS},format=yuv420p,setsar=1[bot];[top][bot]vstack,drawbox=x=0:y=821:w=iw:h=2:color=black:t=fill[pair]"
     run(
         "-threads",
         "3",
