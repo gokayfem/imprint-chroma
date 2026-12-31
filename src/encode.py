@@ -13,6 +13,8 @@ MASTER = B / "masters"
 A = B / "wav"
 FLAGS = "lanczos+accurate_rnd+full_chroma_int"
 COLOR = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
+# FFmpeg 7.1 and 8 take these from the frames and ignore the output options above.
+TAGS = "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709"
 AUDIO = ["-c:a", "aac", "-b:a", "288k", "-ar", "48000"]
 
 
@@ -89,7 +91,7 @@ def film():
         "-i",
         MASTER / "Chroma-4K-ProRes-HQ.mov",
         "-vf",
-        f"scale=3840:1644:flags={FLAGS},format=yuv420p",
+        f"scale=3840:1644:flags={FLAGS},format=yuv420p,{TAGS}",
         *video(15.4, 20, 7),
         *AUDIO,
         OUT / "Chroma-Film.mp4",
@@ -112,9 +114,9 @@ def stack(i):
         "-i",
         A / f"{i}.wav",
         "-filter_complex",
-        proc,
+        f"{proc};[pair]{TAGS}[tagged]",
         "-map",
-        "[pair]",
+        "[tagged]",
         "-map",
         "2:a:0",
         *video(15.1, 19, 5),
@@ -139,7 +141,7 @@ def single(i):
         "-filter_threads",
         "3",
         "-vf",
-        f"scale=3840:1644:flags={FLAGS},format=yuv420p",
+        f"scale=3840:1644:flags={FLAGS},format=yuv420p,{TAGS}",
         *video(15, 58),
         *AUDIO,
         OUT / f"Film-{i}-{LOOKS[i - 1]}.mp4",
